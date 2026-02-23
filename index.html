@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobiel Hamburger Menu</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: rgb(160, 155, 155);
+        }
+
+        /* Hamburger knop */
+        .hamburger {
+            display: none;
+            width: 35px;
+            cursor: pointer;
+            margin: 15px;
+            position: relative;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            display: block;
+            height: 4px;
+            background: rgb(175, 175, 7);
+            margin: 6px 0;
+            border-radius: 2px;
+            transition: 0.4s;
+        }
+
+        /* Animatie X */
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        /* Menu */
+        .menu {
+            position: fixed;
+            top: 0;
+            left: -260px;
+            width: 250px;
+            height: 100%;
+            background: #b5cf24;
+            padding-top: 80px;
+            transition: 0.4s;
+            z-index: 1000;
+        }
+
+        .menu.active {
+            left: 0;
+        }
+
+        .menu a {
+            display: block;
+            padding: 16px 25px;
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        /* Overlay */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(7, 7, 7, 0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.4s;
+            z-index: 999;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Alleen mobiel */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+        }
+        .container{
+            margin: 0px auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .image{
+            padding: 10px;
+            img{
+                border-radius: 50%;
+
+            }
+        }
+      
+    </style>
+</head>
+
+<body>
+
+
+
+    
+    <div class="overlay" id="overlay"></div>
+    <div class="container">
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <nav class="menu" id="menu">
+            <a href="#">Home</a>
+            <a href="#">Over ons</a>
+            <a href="#">Diensten</a>
+            <a href="#">Contact</a>
+        </nav>
+        <div class="image">
+            <img src="images/loempiazaak.png" alt="" width="200px">
+        </div>
+
+    </div>
+    <section>
+        <h1>Lompialicios</h1>
+        <p>We hebben een menukaart voor lunch en diner. Daarnaast hebben we ook een uitgebreide drankkaart.</p>
+
+        <ul>
+            <li><a href="">Lunch kaart</a> </li>
+            <li><a href="">Dinerkaart</a></li>
+            <li><a href="">Drankenkaart</a>  </li>
+        </ul>
+        <div class="keuzen">
+            <div class="image">
+                <img src="images/520aee8bdf2a520b2968e15ec26807b7.jpg" alt="" width="200px">
+            </div>
+            <h3>LUNCH</h3>
+            <p>Lunchen bij Lompialicios? Dat kan! Onze keuken is elke dinsdag tot en met zondag vanaf 11.30 uur geopend.</p>
+            <a href="">Bekijk onze lunchkaart</a>
+        </div>
+    </section>
+
+
+    <script>
+        const hamburger = document.getElementById("hamburger");
+        const menu = document.getElementById("menu");
+        const overlay = document.getElementById("overlay");
+
+        function closeMenu() {
+            hamburger.classList.remove("active");
+            menu.classList.remove("active");
+            overlay.classList.remove("active");
+        }
+
+        hamburger.addEventListener("click", () => {
+            hamburger.classList.toggle("active");
+            menu.classList.toggle("active");
+            overlay.classList.toggle("active");
+        });
+
+        overlay.addEventListener("click", closeMenu);
+    </script>
+   
+
+
+
+
+
+
+   
+</body>
+
+</html>
